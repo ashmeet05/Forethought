@@ -36,6 +36,13 @@ if (string.IsNullOrWhiteSpace(apiKey) || string.IsNullOrWhiteSpace(connectionStr
     return;
 }
 
+// ---------- Knowledge mode: dotnet run -- knowledge ----------
+if (args.Contains("knowledge", StringComparer.OrdinalIgnoreCase))
+{
+    await LoadKnowledgeAsync(connectionString);
+    return;
+}
+
 // ---------- Load investment list ----------
 var jsonPath = Path.Combine(AppContext.BaseDirectory, "Data", "investments.json");
 var investments = JsonSerializer.Deserialize<List<InvestmentInfo>>(
@@ -194,7 +201,46 @@ static async Task SavePricesAsync(SqlConnection conn, string symbol, List<(DateT
     }
 }
 
-// ---------- Model ----------
+static async Task LoadKnowledgeAsync(string connectionString)
+{
+    // Loads Data/knowledge.json into KnowledgeRecords.
+    // Matches records by Title: existing ones are updated (and their
+    // embedding cleared so it gets regenerated), new ones are inserted.
+    var path = Path.Combine(AppContext.BaseDirectory, "Data", "knowledge.json");
+    var records = JsonSerializer.Deserialize<List<KnowledgeInfo>>(
+        File.ReadAllText(path),
+        new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? [];
+
+    await using var conn = new SqlConnection(connectionString);
+    await conn.OpenAsync();
+
+    const string sql = """
+        IF EXISTS (SELECT 1 FROM KnowledgeRecords WHERE Title = @Title)
+            UPDATE KnowledgeRecords
+            SET Category = @Category, Content = @Content, Source = @Source,
+                Embedding = CASE WHEN Content = @Content THEN Embedding ELSE NULL END
+            WHERE Title = @Title;
+        ELSE
+            INSERT INTO KnowledgeRecords (Title, Category, Content, Source)
+            VALUES (@Title, @Category, @Content, @Source);
+        """;
+
+    foreach (var r in records)
+    {
+        await using var cmd = new SqlCommand(sql, conn);
+        cmd.Parameters.AddWithValue("@Title", r.Title);
+        cmd.Parameters.AddWithValue("@Category", r.Category);
+        cmd.Parameters.AddWithValue("@Content", r.Content);
+        cmd.Parameters.AddWithValue("@Source", r.Source);
+        await cmd.ExecuteNonQueryAsync();
+    }
+
+    Console.WriteLine($"Saved {records.Count} knowledge records to KnowledgeRecords.");
+}
+
+// ---------- Models ----------
+
+record KnowledgeInfo(string Title, string Category, string Content, string Source);
 
 record InvestmentInfo(
     string Symbol,      // symbol stored in our database, e.g. VFV.TO or AAPL

@@ -1,0 +1,482 @@
+[
+  {
+    "title": "What is investing?",
+    "category": "Investing Basics",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Investing means putting money into assets such as stocks, bonds or funds with the goal of growing it over time. Unlike a savings account, investments can go up or down in value. In exchange for taking on that risk, investors hope to earn a higher return than cash savings would provide over the long term."
+  },
+  {
+    "title": "Saving vs. investing",
+    "category": "Investing Basics",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Saving is setting money aside in a safe place, like a high-interest savings account, for short-term needs or emergencies. Investing is for longer-term goals and accepts some risk of loss in exchange for the chance of higher growth. A common approach is to save for the next few years and invest for goals that are five or more years away."
+  },
+  {
+    "title": "Risk and return",
+    "category": "Investing Basics",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Risk and return are linked. Investments that offer the possibility of higher returns, such as stocks, usually come with bigger ups and downs and a greater chance of losing money. Lower-risk investments, such as GICs or government bonds, tend to be more stable but usually grow more slowly. Every investor has to decide how much risk they are comfortable with."
+  },
+  {
+    "title": "What is compound growth?",
+    "category": "Investing Basics",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Compound growth happens when the returns you earn start earning returns of their own. For example, if an investment grows and those gains are reinvested, the next year's growth is calculated on a larger amount. Over long periods, compounding can make a big difference, which is why starting early is often more important than starting with a large amount."
+  },
+  {
+    "title": "Time horizon",
+    "category": "Investing Basics",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Your time horizon is how long you plan to keep your money invested before you need it. A longer time horizon gives your investments more time to recover from market drops, so people saving for retirement decades away can often take on more risk. Money needed within a few years is usually better kept in safer, more stable options."
+  },
+  {
+    "title": "Risk tolerance",
+    "category": "Investing Basics",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Risk tolerance is how much ups and downs in your investments you can handle, both financially and emotionally. It depends on your age, income, goals and how you would react if your portfolio dropped 20% in a bad year. Knowing your risk tolerance helps you choose investments you can stick with instead of selling in a panic."
+  },
+  {
+    "title": "Inflation and your money",
+    "category": "Investing Basics",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Inflation is the general rise in prices over time, which means a dollar buys less in the future than it does today. If your money earns less than the inflation rate, you are losing purchasing power even if your balance stays the same. Investing is one way people try to grow their money faster than inflation."
+  },
+  {
+    "title": "Setting investment goals",
+    "category": "Investing Basics",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Before investing, it helps to define clear goals, such as buying a home, saving for education or retiring. Each goal has a target amount and a timeline, which affect how much risk is appropriate. Writing goals down makes it easier to choose suitable investments and track progress."
+  },
+  {
+    "title": "What is a portfolio?",
+    "category": "Investing Basics",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "A portfolio is the collection of all the investments you own, such as stocks, bonds, ETFs and cash. Looking at your investments as one portfolio, rather than separately, helps you see your overall risk level and whether your money is spread across different types of assets."
+  },
+  {
+    "title": "Market ups and downs",
+    "category": "Investing Basics",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Stock markets rise and fall regularly due to economic news, interest rates, company results and investor emotions. Short-term drops, sometimes called corrections or bear markets, are a normal part of investing. Historically, broad markets have recovered from downturns over time, but past performance does not guarantee future results."
+  },
+  {
+    "title": "What is a stock?",
+    "category": "Investment Types",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "A stock, or share, represents a small piece of ownership in a company. If the company grows and becomes more profitable, the stock's value may rise, and some companies also pay dividends. If the company struggles, the stock can lose value, and in the worst case shareholders can lose their entire investment."
+  },
+  {
+    "title": "What is a bond?",
+    "category": "Investment Types",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "A bond is a loan you make to a government or company. In return, the issuer usually pays you regular interest and returns your original amount when the bond matures. Bonds are generally less risky than stocks, but their prices can fall when interest rates rise, and there is a risk the issuer could fail to pay."
+  },
+  {
+    "title": "What is a GIC?",
+    "category": "Investment Types",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "A Guaranteed Investment Certificate (GIC) is a deposit offered by Canadian banks and credit unions that pays a set interest rate over a fixed term, such as one to five years. Your original money is guaranteed, and eligible GICs may be covered by deposit insurance up to set limits. Many GICs cannot be cashed out early without a penalty."
+  },
+  {
+    "title": "What is a mutual fund?",
+    "category": "Investment Types",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "A mutual fund pools money from many investors and is run by a professional manager who buys a mix of stocks, bonds or other assets. Mutual funds offer instant diversification, but many charge higher fees than ETFs. They are bought and sold at a price calculated once per day."
+  },
+  {
+    "title": "What is an ETF?",
+    "category": "Investment Types",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "An exchange-traded fund (ETF) holds a basket of investments, such as stocks or bonds, and trades on a stock exchange like a single stock. Many ETFs track an index and have low fees. ETFs let beginners own many companies in one purchase, which helps spread out risk."
+  },
+  {
+    "title": "What is an index fund?",
+    "category": "Investment Types",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "An index fund is a mutual fund or ETF that aims to match the performance of a market index, like the S&P 500 or the S&P/TSX Composite, instead of trying to beat it. Because there is no manager picking stocks, index funds usually have low fees. They are a popular choice for long-term, hands-off investors."
+  },
+  {
+    "title": "What is a market index?",
+    "category": "Investment Types",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "A market index measures the performance of a group of investments. The S&P/TSX Composite tracks a broad group of large Canadian companies, while the S&P 500 tracks 500 large U.S. companies. Indexes are used to describe how a market is doing and as benchmarks for comparing investment returns."
+  },
+  {
+    "title": "All-in-one ETFs",
+    "category": "Investment Types",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "All-in-one (or asset allocation) ETFs hold several other ETFs to create a complete, diversified portfolio in a single fund. They automatically rebalance to keep a set mix of stocks and bonds. They are designed for investors who want simplicity, with options ranging from conservative to 100% stocks."
+  },
+  {
+    "title": "Stocks vs. ETFs for beginners",
+    "category": "Investment Types",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Buying individual stocks means your results depend on a small number of companies, which increases risk. An ETF spreads money across many companies, so one poor performer has a smaller effect. Many beginners start with broad ETFs and only add individual stocks once they understand the risks."
+  },
+  {
+    "title": "Growth vs. value stocks",
+    "category": "Investment Types",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Growth stocks belong to companies expected to grow faster than average, such as many technology companies. They often reinvest profits instead of paying dividends and can be more volatile. Value stocks are companies that appear inexpensive compared to their earnings or assets and are often more established."
+  },
+  {
+    "title": "What is a TFSA?",
+    "category": "Canadian Accounts",
+    "source": "Canada Revenue Agency (canada.ca)",
+    "content": "A Tax-Free Savings Account (TFSA) lets Canadians 18 and older invest money and earn growth that is never taxed, even when withdrawn. Contributions are not tax-deductible. Each year adds new contribution room, and unused room carries forward. A TFSA can hold cash, GICs, stocks, bonds and ETFs, so it is more than a savings account."
+  },
+  {
+    "title": "TFSA contribution room and withdrawals",
+    "category": "Canadian Accounts",
+    "source": "Canada Revenue Agency (canada.ca)",
+    "content": "TFSA contribution room is set by the government each year and accumulates from the year you turn 18. Money you withdraw is added back to your contribution room at the start of the following year. Contributing more than your available room results in a tax penalty, so it is important to check your room with the Canada Revenue Agency."
+  },
+  {
+    "title": "What is an RRSP?",
+    "category": "Canadian Accounts",
+    "source": "Canada Revenue Agency (canada.ca)",
+    "content": "A Registered Retirement Savings Plan (RRSP) is designed for retirement savings. Contributions can be deducted from your taxable income, which may lower your taxes now. Investments grow tax-deferred, and withdrawals are taxed as income, ideally in retirement when your income and tax rate may be lower."
+  },
+  {
+    "title": "RRSP contribution limits",
+    "category": "Canadian Accounts",
+    "source": "Canada Revenue Agency (canada.ca)",
+    "content": "Your RRSP contribution room is generally 18% of your previous year's earned income, up to an annual maximum set by the government, plus any unused room from past years. Your limit is shown on your Notice of Assessment from the Canada Revenue Agency. Over-contributing beyond a small buffer leads to penalties."
+  },
+  {
+    "title": "TFSA vs. RRSP",
+    "category": "Canadian Accounts",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Both accounts help your investments grow without yearly taxes. An RRSP gives a tax deduction now but taxes withdrawals later, which often suits people with higher incomes saving for retirement. A TFSA gives no deduction but withdrawals are tax-free and flexible, which often suits beginners, lower incomes and shorter-term goals."
+  },
+  {
+    "title": "What is an FHSA?",
+    "category": "Canadian Accounts",
+    "source": "Canada Revenue Agency (canada.ca)",
+    "content": "The First Home Savings Account (FHSA) helps first-time home buyers save for a down payment. Contributions are tax-deductible like an RRSP, and qualifying withdrawals to buy a first home are tax-free like a TFSA. The annual contribution limit is $8,000, with a lifetime limit of $40,000."
+  },
+  {
+    "title": "What is an RESP?",
+    "category": "Canadian Accounts",
+    "source": "Canada Revenue Agency (canada.ca)",
+    "content": "A Registered Education Savings Plan (RESP) helps families save for a child's education after high school. The government adds the Canada Education Savings Grant, which matches 20% of the first $2,500 contributed each year, up to $500 per year. Investment growth is taxed in the student's hands when withdrawn, often at a low rate."
+  },
+  {
+    "title": "Non-registered accounts",
+    "category": "Canadian Accounts",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "A non-registered (or taxable) investment account has no contribution limits and no special tax benefits. You pay tax each year on interest and dividends, and on capital gains when you sell at a profit. Many investors use one after filling their TFSA and RRSP room."
+  },
+  {
+    "title": "Which account should I invest in first?",
+    "category": "Canadian Accounts",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "There is no single right answer, but a common order for beginners is to build an emergency fund, then use a TFSA for flexible tax-free growth, and add an RRSP as income rises. Saving for a first home may make an FHSA a priority. The best choice depends on your income, goals and timeline."
+  },
+  {
+    "title": "Capital gains in Canada",
+    "category": "Canadian Accounts",
+    "source": "Canada Revenue Agency (canada.ca)",
+    "content": "A capital gain is the profit made when you sell an investment for more than you paid. In a non-registered account, only part of a capital gain is included in your taxable income. Gains inside a TFSA are not taxed, and gains inside an RRSP are only taxed when money is withdrawn."
+  },
+  {
+    "title": "What is an MER?",
+    "category": "Fees and Costs",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "The Management Expense Ratio (MER) is the annual cost of owning a mutual fund or ETF, shown as a percentage of your investment. It is taken out of the fund automatically, so you never see a bill. A fund with a 2% MER costs $20 per year for every $1,000 invested, while a 0.20% MER costs $2."
+  },
+  {
+    "title": "How fees affect long-term returns",
+    "category": "Fees and Costs",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Fees may look small, but they compound just like returns. Over 25 or 30 years, a difference of 1-2% in annual fees can reduce a portfolio's final value by tens of thousands of dollars. Comparing fees is one of the easiest ways investors can improve their long-term results."
+  },
+  {
+    "title": "Trading commissions",
+    "category": "Fees and Costs",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Some brokerages charge a commission each time you buy or sell a stock or ETF, while others offer commission-free trading on some or all investments. Frequent trading with commissions adds up quickly, so beginners should check a brokerage's fee schedule before opening an account."
+  },
+  {
+    "title": "Currency conversion fees",
+    "category": "Fees and Costs",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "When Canadians buy U.S. stocks or ETFs, their dollars usually need to be converted to U.S. dollars, and brokerages often charge a conversion fee or a less favourable exchange rate. Buying Canadian-listed ETFs that hold U.S. stocks, such as S&P 500 ETFs traded in Canadian dollars, is one way to avoid frequent conversions."
+  },
+  {
+    "title": "Advisor and account fees",
+    "category": "Fees and Costs",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Some investment accounts charge annual account fees, and financial advisors may be paid through commissions, a percentage of assets or flat fees. You have the right to ask how your advisor is paid and what you are paying in total. Understanding these costs helps you decide whether the service is worth it."
+  },
+  {
+    "title": "Robo-advisor fees",
+    "category": "Fees and Costs",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Robo-advisors charge a management fee, often a percentage of your account balance, in addition to the MERs of the ETFs they use. Their total cost is usually lower than many traditional mutual fund portfolios but higher than managing your own ETFs at a discount brokerage."
+  },
+  {
+    "title": "Bid-ask spread",
+    "category": "Fees and Costs",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "The bid-ask spread is the difference between the highest price a buyer will pay and the lowest price a seller will accept for a stock or ETF. It is a hidden trading cost. Popular, heavily traded investments usually have small spreads, while less traded ones can have larger spreads."
+  },
+  {
+    "title": "Deferred sales charges",
+    "category": "Fees and Costs",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Some mutual funds used to charge a deferred sales charge (DSC), a fee for selling within a certain number of years after buying. New sales of DSC funds have been banned in Canada, but some older investments may still have them. Investors should check before selling an older fund."
+  },
+  {
+    "title": "Comparing fund costs",
+    "category": "Fees and Costs",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "When comparing two funds that hold similar investments, look at the MER, any trading or account fees, and how closely each fund tracks its index. A lower-cost fund with similar holdings is often the better choice for long-term investors, although cost is not the only factor."
+  },
+  {
+    "title": "Tax as a cost of investing",
+    "category": "Fees and Costs",
+    "source": "Canada Revenue Agency (canada.ca)",
+    "content": "Taxes reduce what you keep from your investment returns. Using registered accounts like TFSAs and RRSPs can reduce or delay taxes. In non-registered accounts, interest is taxed more heavily than Canadian dividends or capital gains, so where you hold each investment can affect your after-tax return."
+  },
+  {
+    "title": "What is diversification?",
+    "category": "Risk and Diversification",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Diversification means spreading your money across many different investments so that a loss in one has a smaller effect on your overall portfolio. You can diversify across companies, industries, countries and asset types like stocks and bonds. It reduces risk but cannot eliminate it completely."
+  },
+  {
+    "title": "What is volatility?",
+    "category": "Risk and Diversification",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Volatility measures how much and how quickly an investment's price moves up and down. A highly volatile stock may rise or fall sharply in a short time, while a low-volatility investment moves more gradually. Higher volatility usually means more risk, especially if you might need to sell during a drop."
+  },
+  {
+    "title": "What is asset allocation?",
+    "category": "Risk and Diversification",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Asset allocation is how your portfolio is divided between asset types such as stocks, bonds and cash. A higher stock allocation offers more growth potential with bigger swings, while more bonds and cash make a portfolio more stable. Your allocation should reflect your goals, time horizon and risk tolerance."
+  },
+  {
+    "title": "What is rebalancing?",
+    "category": "Risk and Diversification",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Over time, some investments grow faster than others, causing your portfolio to drift from your target mix. Rebalancing means selling some of what has grown and buying more of what has lagged to return to your intended allocation. All-in-one ETFs rebalance automatically."
+  },
+  {
+    "title": "Home country bias",
+    "category": "Risk and Diversification",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Many investors put most of their money in their own country's stocks, called home country bias. Canada makes up only a small share of the global stock market and is concentrated in financial and energy companies. Adding U.S. and international investments can improve diversification."
+  },
+  {
+    "title": "Sector concentration risk",
+    "category": "Risk and Diversification",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Concentration risk happens when too much of a portfolio is invested in one company or industry. If that sector struggles, the whole portfolio can be hit hard. Spreading investments across sectors like technology, health care, financials and consumer goods helps reduce this risk."
+  },
+  {
+    "title": "Interest rate risk",
+    "category": "Risk and Diversification",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "When interest rates rise, the prices of existing bonds usually fall, because new bonds pay higher interest. Longer-term bonds are more sensitive to rate changes than shorter-term bonds. Rising rates can also affect stocks, especially companies that borrow heavily."
+  },
+  {
+    "title": "Currency risk",
+    "category": "Risk and Diversification",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "When you own foreign investments, changes in exchange rates affect your returns in Canadian dollars. If the U.S. dollar falls compared to the Canadian dollar, U.S. investments are worth less in Canadian terms, and the opposite is also true. Some ETFs are currency-hedged to reduce this effect."
+  },
+  {
+    "title": "Understanding drawdowns",
+    "category": "Risk and Diversification",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "A drawdown is the drop from an investment's highest value to its lowest point before it recovers. Looking at past drawdowns helps beginners understand how much an investment has fallen in bad periods. Stocks have historically had larger drawdowns than bonds."
+  },
+  {
+    "title": "Past performance does not guarantee future results",
+    "category": "Risk and Diversification",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Historical returns show how an investment behaved in the past, but markets change and future results can be very different. Projections and forecasts based on past data are estimates, not promises. Investors should use them to understand possibilities, not as guarantees."
+  },
+  {
+    "title": "What is a dividend?",
+    "category": "Dividends and Income",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "A dividend is a payment a company makes to its shareholders, usually from its profits. Many established companies pay dividends quarterly. Dividends are not guaranteed and can be reduced or stopped if a company's profits fall."
+  },
+  {
+    "title": "What is dividend yield?",
+    "category": "Dividends and Income",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Dividend yield is a company's annual dividend divided by its share price, shown as a percentage. For example, a $50 stock paying $2 per year has a 4% yield. A very high yield can be a warning sign that the share price has fallen because investors are worried about the company."
+  },
+  {
+    "title": "What is a DRIP?",
+    "category": "Dividends and Income",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "A Dividend Reinvestment Plan (DRIP) automatically uses your dividends to buy more shares of the same investment instead of paying you cash. This helps your investment compound over time without extra effort or trading fees."
+  },
+  {
+    "title": "Dividend stocks vs. growth stocks",
+    "category": "Dividends and Income",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Dividend stocks pay regular income and are often mature, stable companies, while growth stocks reinvest profits to expand and usually pay little or no dividend. Neither is automatically better; total return combines both dividends and price changes."
+  },
+  {
+    "title": "Canadian dividend tax credit",
+    "category": "Dividends and Income",
+    "source": "Canada Revenue Agency (canada.ca)",
+    "content": "Dividends from eligible Canadian companies held in a non-registered account qualify for the dividend tax credit, which lowers the tax you pay on them compared to interest income. This credit does not apply to dividends earned inside a TFSA or RRSP, since those are already tax-sheltered."
+  },
+  {
+    "title": "Interest income",
+    "category": "Dividends and Income",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Interest income comes from savings accounts, GICs and bonds. It is predictable and lower risk, but in a non-registered account it is fully taxed as regular income. Holding interest-paying investments inside a TFSA or RRSP can shelter that income from tax."
+  },
+  {
+    "title": "Ex-dividend date",
+    "category": "Dividends and Income",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "To receive a company's next dividend, you must own the shares before the ex-dividend date. If you buy on or after that date, the seller receives the dividend instead. Share prices often drop by about the dividend amount on the ex-dividend date."
+  },
+  {
+    "title": "Total return",
+    "category": "Dividends and Income",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Total return measures the full gain or loss on an investment, including both price changes and any dividends or interest received. Comparing investments by total return gives a fairer picture than looking at price changes alone."
+  },
+  {
+    "title": "Dividend ETFs",
+    "category": "Dividends and Income",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Dividend ETFs hold a group of dividend-paying companies, giving investors income from many businesses at once. They can be less diversified than broad market ETFs because they often focus on sectors such as banks, utilities and energy."
+  },
+  {
+    "title": "Can dividends be cut?",
+    "category": "Dividends and Income",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Yes. Companies decide whether to pay dividends and how much, and they can reduce or eliminate them during difficult times. Relying on a single company's dividend for income is risky, which is why many income investors diversify."
+  },
+  {
+    "title": "Build an emergency fund first",
+    "category": "Getting Started",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Before investing, it is generally recommended to have an emergency fund covering three to six months of essential expenses in a safe, accessible account. This prevents you from having to sell investments at a loss when unexpected costs come up."
+  },
+  {
+    "title": "Pay off high-interest debt",
+    "category": "Getting Started",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Paying off high-interest debt, such as credit card balances, often gives a better guaranteed return than investing. Credit card interest rates are usually much higher than the long-term average returns of the stock market."
+  },
+  {
+    "title": "What is a discount brokerage?",
+    "category": "Getting Started",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "A discount (or online) brokerage lets you buy and sell stocks and ETFs yourself through a website or app, usually with lower fees than a full-service advisor. It suits investors who are comfortable making their own decisions and doing their own research."
+  },
+  {
+    "title": "What is a robo-advisor?",
+    "category": "Getting Started",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "A robo-advisor is an online service that builds and manages a diversified ETF portfolio for you based on a questionnaire about your goals and risk tolerance. It automatically rebalances and is a low-effort option for beginners who want help without high fees."
+  },
+  {
+    "title": "What is dollar-cost averaging?",
+    "category": "Getting Started",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Dollar-cost averaging means investing a fixed amount on a regular schedule, such as $200 every month, regardless of market conditions. You buy more shares when prices are low and fewer when prices are high. It builds a consistent habit and reduces the stress of trying to pick the right time to invest."
+  },
+  {
+    "title": "Starting with small amounts",
+    "category": "Getting Started",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "You do not need a lot of money to start investing. Many brokerages allow fractional shares or have no minimum, and ETFs can be bought one share at a time. Starting early with small, regular contributions can be more powerful than waiting to invest a large amount later."
+  },
+  {
+    "title": "How to buy an ETF",
+    "category": "Getting Started",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "To buy an ETF, open an account at a brokerage, deposit money, search for the ETF by its ticker symbol, choose how many shares to buy and place an order. A market order buys at the current price, while a limit order lets you set the maximum price you are willing to pay."
+  },
+  {
+    "title": "Market orders vs. limit orders",
+    "category": "Getting Started",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "A market order buys or sells immediately at the best available price, which may change slightly from what you saw. A limit order only executes at your chosen price or better, giving you more control but no guarantee it will be filled. Limit orders are useful for less traded investments."
+  },
+  {
+    "title": "What is a ticker symbol?",
+    "category": "Getting Started",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "A ticker symbol is a short code used to identify a stock or ETF on an exchange, such as AAPL for Apple or XIU for an iShares Canadian ETF. Canadian listings are sometimes shown with .TO to indicate the Toronto Stock Exchange."
+  },
+  {
+    "title": "Checking a registration",
+    "category": "Getting Started",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Before investing with an advisor or firm in Canada, you can check that they are registered with securities regulators using the Canadian Securities Administrators' National Registration Search. Registration means they must follow rules designed to protect investors."
+  },
+  {
+    "title": "Trying to time the market",
+    "category": "Common Mistakes and Scams",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Market timing means trying to buy just before prices rise and sell just before they fall. Even professionals struggle to do this consistently, and missing a few of the best days can significantly reduce long-term returns. Staying invested is usually more reliable than guessing."
+  },
+  {
+    "title": "Panic selling",
+    "category": "Common Mistakes and Scams",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Selling investments in a panic during a market drop locks in losses and can mean missing the recovery. Having a plan, understanding your risk tolerance and investing money you will not need soon can help you stay calm during downturns."
+  },
+  {
+    "title": "Chasing hot investments",
+    "category": "Common Mistakes and Scams",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Buying an investment because it has recently soared or is popular online can be risky, as prices may already reflect the hype. Investments that rise quickly can also fall quickly. Decisions should be based on research and your goals, not trends."
+  },
+  {
+    "title": "Putting all your eggs in one basket",
+    "category": "Common Mistakes and Scams",
+    "source": "Investor.gov (U.S. Securities and Exchange Commission)",
+    "content": "Investing most of your money in a single stock, including your employer's, exposes you to large losses if that company struggles. Diversifying across many investments reduces the risk of one bad outcome damaging your financial plan."
+  },
+  {
+    "title": "Ignoring fees",
+    "category": "Common Mistakes and Scams",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Many beginners overlook fees, but high MERs and frequent trading costs can quietly reduce returns over time. Always check what an investment and account will cost before you buy."
+  },
+  {
+    "title": "Warning signs of investment fraud",
+    "category": "Common Mistakes and Scams",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Be cautious of offers that promise high returns with little or no risk, pressure you to act quickly, ask for secrecy or come from unsolicited messages. Legitimate investments always carry some risk. If something sounds too good to be true, it probably is."
+  },
+  {
+    "title": "Social media investment scams",
+    "category": "Common Mistakes and Scams",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Fraudsters often use social media, messaging apps and fake celebrity endorsements to promote investments or trading programs. Some create fake platforms that show false profits. Never send money to people you have only met online, and verify any firm before investing."
+  },
+  {
+    "title": "Crypto risks",
+    "category": "Common Mistakes and Scams",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Crypto assets can be extremely volatile and are often targeted by scams. Some crypto trading platforms are not registered in Canada. Beginners should understand the risks and only invest money they can afford to lose."
+  },
+  {
+    "title": "Not having a plan",
+    "category": "Common Mistakes and Scams",
+    "source": "Financial Consumer Agency of Canada (canada.ca/fcac)",
+    "content": "Investing without clear goals or a plan can lead to impulsive decisions. A simple plan that includes your goals, timeline, asset allocation and how much you will contribute regularly can keep you on track."
+  },
+  {
+    "title": "Checking your investments too often",
+    "category": "Common Mistakes and Scams",
+    "source": "GetSmarterAboutMoney.ca (Ontario Securities Commission)",
+    "content": "Checking your portfolio constantly can make normal short-term ups and downs feel more stressful and encourage emotional decisions. For long-term investors, reviewing a few times a year and rebalancing when needed is usually enough."
+  }
+]

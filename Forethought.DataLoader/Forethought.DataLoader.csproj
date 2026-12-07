@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -15,6 +15,6 @@
   <UserSecretsId>4f5db26e-8764-4922-a822-40aa58e96ddc</UserSecretsId>
 </PropertyGroup>
 <ItemGroup>
-  <None Update="Data\investments.json" CopyToOutputDirectory="PreserveNewest" />
+  <None Update="Data\*.json" CopyToOutputDirectory="PreserveNewest" />
 </ItemGroup>
 </Project>
