@@ -16,6 +16,7 @@
 using System.Globalization;
 using System.Text.Json;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 
 const int DailyRequestLimit = 25;
@@ -40,6 +41,19 @@ if (string.IsNullOrWhiteSpace(apiKey) || string.IsNullOrWhiteSpace(connectionStr
 if (args.Contains("knowledge", StringComparer.OrdinalIgnoreCase))
 {
     await LoadKnowledgeAsync(connectionString);
+    return;
+}
+
+// ---------- Embedding mode: dotnet run -- embed ----------
+if (args.Contains("embed", StringComparer.OrdinalIgnoreCase))
+{
+    var openAiKey = config["OpenAI:ApiKey"];
+    if (string.IsNullOrWhiteSpace(openAiKey))
+    {
+        Console.WriteLine("Missing OpenAI:ApiKey in user secrets.");
+        return;
+    }
+    await GenerateEmbeddingsAsync(connectionString, openAiKey);
     return;
 }
 
@@ -236,6 +250,74 @@ static async Task LoadKnowledgeAsync(string connectionString)
     }
 
     Console.WriteLine($"Saved {records.Count} knowledge records to KnowledgeRecords.");
+}
+
+static async Task GenerateEmbeddingsAsync(string connectionString, string openAiKey)
+{
+    // Uses Microsoft.Extensions.AI with OpenAI's text-embedding-3-small model
+    // (1536 dimensions) to embed every record that doesn't have an embedding yet.
+    IEmbeddingGenerator<string, Embedding<float>> generator =
+        new OpenAI.OpenAIClient(openAiKey)
+            .GetEmbeddingClient("text-embedding-3-small")
+            .AsIEmbeddingGenerator();
+
+    await using var conn = new SqlConnection(connectionString);
+    await conn.OpenAsync();
+
+    // Knowledge records: embed title + content
+    var knowledge = await ReadRowsAsync(conn,
+        "SELECT CAST(Id AS NVARCHAR(20)), Title + '. ' + Content FROM KnowledgeRecords WHERE Embedding IS NULL");
+    await EmbedAndSaveAsync(conn, generator, knowledge,
+        "UPDATE KnowledgeRecords SET Embedding = CAST(@Vector AS VECTOR(1536)) WHERE Id = @Key");
+    Console.WriteLine($"Embedded {knowledge.Count} knowledge records.");
+
+    // Investments: embed name, symbol, type, market, sector and description
+    var investments = await ReadRowsAsync(conn, """
+        SELECT Symbol,
+               Name + ' (' + Symbol + ') - ' + Type + ', ' +
+               CASE Market WHEN 'CA' THEN 'Canadian' ELSE 'U.S.' END + ' market, ' +
+               ISNULL(Sector, '') + '. ' + Description
+        FROM Investments WHERE Embedding IS NULL
+        """);
+    await EmbedAndSaveAsync(conn, generator, investments,
+        "UPDATE Investments SET Embedding = CAST(@Vector AS VECTOR(1536)) WHERE Symbol = @Key");
+    Console.WriteLine($"Embedded {investments.Count} investments.");
+}
+
+static async Task<List<(string Key, string Text)>> ReadRowsAsync(SqlConnection conn, string sql)
+{
+    var rows = new List<(string, string)>();
+    await using var cmd = new SqlCommand(sql, conn);
+    await using var reader = await cmd.ExecuteReaderAsync();
+    while (await reader.ReadAsync())
+        rows.Add((reader.GetString(0), reader.GetString(1)));
+    return rows;
+}
+
+static async Task EmbedAndSaveAsync(
+    SqlConnection conn,
+    IEmbeddingGenerator<string, Embedding<float>> generator,
+    List<(string Key, string Text)> rows,
+    string updateSql)
+{
+    const int batchSize = 50;
+    for (int i = 0; i < rows.Count; i += batchSize)
+    {
+        var batch = rows.Skip(i).Take(batchSize).ToList();
+        var embeddings = await generator.GenerateAsync(batch.Select(r => r.Text));
+
+        for (int j = 0; j < batch.Count; j++)
+        {
+            // SQL Server accepts a vector as a JSON array string, e.g. "[0.1,0.2,...]"
+            var vectorJson = "[" + string.Join(",",
+                embeddings[j].Vector.ToArray().Select(v => v.ToString("R", CultureInfo.InvariantCulture))) + "]";
+
+            await using var cmd = new SqlCommand(updateSql, conn);
+            cmd.Parameters.Add("@Vector", System.Data.SqlDbType.NVarChar, -1).Value = vectorJson;
+            cmd.Parameters.AddWithValue("@Key", batch[j].Key);
+            await cmd.ExecuteNonQueryAsync();
+        }
+    }
 }
 
 // ---------- Models ----------
