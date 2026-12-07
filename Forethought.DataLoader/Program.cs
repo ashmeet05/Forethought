@@ -44,6 +44,49 @@ if (args.Contains("knowledge", StringComparer.OrdinalIgnoreCase))
     return;
 }
 
+// ---------- Test modes ----------
+//   dotnet run -- search "your question"
+//   dotnet run -- ask "your question"          (with RAG)
+//   dotnet run -- ask-norag "your question"    (without RAG, for comparison)
+if (args.Length >= 2 && args[0] is "search" or "ask" or "ask-norag")
+{
+    var question = string.Join(" ", args.Skip(1));
+    var searchService = new Forethought.Core.Services.SemanticSearchService(
+        Forethought.Core.Services.AiServiceFactory.CreateEmbeddingGenerator(config), connectionString);
+
+    try
+    {
+        if (args[0] == "search")
+        {
+            var results = await searchService.SearchAsync(question, topK: 5);
+            Console.WriteLine($"Top {results.Count} matches for: \"{question}\"\n");
+            foreach (var r in results)
+                Console.WriteLine($"  {r.Similarity:F3} similarity | {r.RecordType,-10} | {r.Title}");
+        }
+        else
+        {
+            var rag = new Forethought.Core.Services.RagService(
+                searchService, Forethought.Core.Services.AiServiceFactory.CreateChatClient(config));
+            var answer = await rag.AskAsync(question, useRag: args[0] == "ask");
+
+            Console.WriteLine($"Q: {question}  ({(answer.UsedRag ? "with RAG" : "without RAG")})\n");
+            Console.WriteLine(answer.Answer);
+            if (answer.UsedRag)
+            {
+                Console.WriteLine(answer.InsufficientEvidence ? "\n[Insufficient evidence]" : "\nSources used:");
+                if (!answer.InsufficientEvidence)
+                    for (int i = 0; i < answer.Sources.Count; i++)
+                        Console.WriteLine($"  [{i + 1}] {answer.Sources[i].Title} - {answer.Sources[i].Source} ({answer.Sources[i].Similarity:F3})");
+            }
+        }
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine($"Invalid input: {ex.Message}");
+    }
+    return;
+}
+
 // ---------- Embedding mode: dotnet run -- embed ----------
 if (args.Contains("embed", StringComparer.OrdinalIgnoreCase))
 {

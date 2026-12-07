@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Forethought.Core/Forethought.Core.csproj" />
   <Project Path="Forethought.DataLoader/Forethought.DataLoader.csproj" />
   <Project Path="Forethought/Forethought.csproj" />
 </Solution>
