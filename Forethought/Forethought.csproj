@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <UserSecretsId>4f5db26e-8764-4922-a822-40aa58e96ddc</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
