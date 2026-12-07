@@ -1,0 +1,362 @@
+[
+  {
+    "symbol": "XIU.TO",
+    "apiSymbol": "XIU.TRT",
+    "name": "iShares S&P/TSX 60 Index ETF",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "Broad Market",
+    "description": "Holds the 60 largest companies on the Toronto Stock Exchange in one fund. A simple way for beginners to own a slice of Canada's biggest banks, energy and industrial companies."
+  },
+  {
+    "symbol": "XIC.TO",
+    "apiSymbol": "XIC.TRT",
+    "name": "iShares Core S&P/TSX Capped Composite Index ETF",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "Broad Market",
+    "description": "Tracks the broad Canadian stock market, covering more than 200 companies of different sizes. A low-cost core holding for investors who want wide exposure to Canada."
+  },
+  {
+    "symbol": "VFV.TO",
+    "apiSymbol": "VFV.TRT",
+    "name": "Vanguard S&P 500 Index ETF",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "U.S. Equity",
+    "description": "Tracks the S&P 500, the 500 large U.S. companies, but trades on the Toronto Stock Exchange in Canadian dollars. Lets Canadians invest in the U.S. market without converting currency themselves."
+  },
+  {
+    "symbol": "XEQT.TO",
+    "apiSymbol": "XEQT.TRT",
+    "name": "iShares Core Equity ETF Portfolio",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "All-in-One",
+    "description": "An all-in-one fund that holds thousands of stocks from Canada, the U.S. and international markets. It rebalances automatically, so beginners can own a globally diversified portfolio with a single purchase. It is 100% stocks, so it can rise and fall significantly."
+  },
+  {
+    "symbol": "VEQT.TO",
+    "apiSymbol": "VEQT.TRT",
+    "name": "Vanguard All-Equity ETF Portfolio",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "All-in-One",
+    "description": "An all-in-one, 100% stock portfolio from Vanguard that spreads money across Canadian, U.S. and international companies. Popular with long-term investors who want simple, hands-off diversification."
+  },
+  {
+    "symbol": "ZAG.TO",
+    "apiSymbol": "ZAG.TRT",
+    "name": "BMO Aggregate Bond Index ETF",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "Fixed Income",
+    "description": "Holds a wide range of Canadian government and corporate bonds. Bonds usually move less than stocks, so this fund is often used to lower a portfolio's overall risk and provide steady interest income."
+  },
+  {
+    "symbol": "XEI.TO",
+    "apiSymbol": "XEI.TRT",
+    "name": "iShares S&P/TSX Composite High Dividend Index ETF",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "Dividend",
+    "description": "Focuses on Canadian companies that pay higher-than-average dividends, such as banks, utilities and energy companies. Attractive to investors who want regular income, but it is less diversified across sectors."
+  },
+  {
+    "symbol": "VCN.TO",
+    "apiSymbol": "VCN.TRT",
+    "name": "Vanguard FTSE Canada All Cap Index ETF",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "Broad Market",
+    "description": "Covers large, mid and small Canadian companies in one fund. Similar to XIC, it offers broad, low-cost exposure to the whole Canadian stock market."
+  },
+  {
+    "symbol": "ZSP.TO",
+    "apiSymbol": "ZSP.TRT",
+    "name": "BMO S&P 500 Index ETF",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "U.S. Equity",
+    "description": "Tracks the S&P 500 and trades in Canadian dollars on the Toronto Stock Exchange. An alternative to VFV for Canadians who want to own large U.S. companies."
+  },
+  {
+    "symbol": "XAW.TO",
+    "apiSymbol": "XAW.TRT",
+    "name": "iShares Core MSCI All Country World ex Canada Index ETF",
+    "type": "ETF",
+    "market": "CA",
+    "sector": "Global Equity",
+    "description": "Holds stocks from the U.S., Europe, Asia and emerging markets, but not Canada. Often paired with a Canadian fund like XIC to build a simple two-fund global portfolio."
+  },
+  {
+    "symbol": "RY.TO",
+    "apiSymbol": "RY.TRT",
+    "name": "Royal Bank of Canada",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Financials",
+    "description": "Canada's largest bank by market value, offering banking, wealth management and insurance. A well-established company known for paying regular dividends."
+  },
+  {
+    "symbol": "TD.TO",
+    "apiSymbol": "TD.TRT",
+    "name": "Toronto-Dominion Bank",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Financials",
+    "description": "One of Canada's big banks, with a large retail banking presence in both Canada and the U.S. Known as a long-standing dividend payer."
+  },
+  {
+    "symbol": "ENB.TO",
+    "apiSymbol": "ENB.TRT",
+    "name": "Enbridge Inc.",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Energy",
+    "description": "Operates pipelines that transport oil and natural gas across North America, plus gas utilities. Popular with income investors for its dividend, but its business is tied to the energy sector."
+  },
+  {
+    "symbol": "SHOP.TO",
+    "apiSymbol": "SHOP.TRT",
+    "name": "Shopify Inc.",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Technology",
+    "description": "A Canadian technology company that provides an e-commerce platform for online stores. A growth stock that does not pay a dividend and has historically been much more volatile than the overall market."
+  },
+  {
+    "symbol": "CNR.TO",
+    "apiSymbol": "CNR.TRT",
+    "name": "Canadian National Railway",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Industrials",
+    "description": "Runs a rail network connecting Canada's coasts and reaching into the U.S. Its performance is linked to how much freight the economy is shipping."
+  },
+  {
+    "symbol": "BCE.TO",
+    "apiSymbol": "BCE.TRT",
+    "name": "BCE Inc.",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Communication Services",
+    "description": "Parent company of Bell, providing phone, internet, TV and media services in Canada. Traditionally viewed as a stable dividend stock, though telecom companies can be affected by high debt and competition."
+  },
+  {
+    "symbol": "SU.TO",
+    "apiSymbol": "SU.TRT",
+    "name": "Suncor Energy",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Energy",
+    "description": "An integrated energy company involved in oil sands production, refining and Petro-Canada gas stations. Its share price tends to move with oil prices."
+  },
+  {
+    "symbol": "ATD.TO",
+    "apiSymbol": "ATD.TRT",
+    "name": "Alimentation Couche-Tard",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Consumer Staples",
+    "description": "A Quebec-based company that operates convenience stores around the world, including the Circle K brand. Its business sells everyday products, which can be steadier during economic slowdowns."
+  },
+  {
+    "symbol": "CSU.TO",
+    "apiSymbol": "CSU.TRT",
+    "name": "Constellation Software",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Technology",
+    "description": "Buys and runs many small software companies that serve specific industries. Known for strong long-term growth, but its share price is very high per share, which can make it hard for beginners to buy."
+  },
+  {
+    "symbol": "BN.TO",
+    "apiSymbol": "BN.TRT",
+    "name": "Brookfield Corporation",
+    "type": "Stock",
+    "market": "CA",
+    "sector": "Financials",
+    "description": "A global investment company that owns and manages real estate, renewable power, infrastructure and private equity. Its results depend on a wide mix of assets around the world."
+  },
+  {
+    "symbol": "SPY",
+    "apiSymbol": "SPY",
+    "name": "SPDR S&P 500 ETF Trust",
+    "type": "ETF",
+    "market": "US",
+    "sector": "U.S. Equity",
+    "description": "The oldest and most heavily traded U.S. ETF, tracking the S&P 500. Trades in U.S. dollars, so Canadians would need to convert currency to buy it."
+  },
+  {
+    "symbol": "VOO",
+    "apiSymbol": "VOO",
+    "name": "Vanguard S&P 500 ETF",
+    "type": "ETF",
+    "market": "US",
+    "sector": "U.S. Equity",
+    "description": "Tracks the S&P 500 at a very low cost. One of the most popular funds for long-term investors who want to own large U.S. companies."
+  },
+  {
+    "symbol": "VTI",
+    "apiSymbol": "VTI",
+    "name": "Vanguard Total Stock Market ETF",
+    "type": "ETF",
+    "market": "US",
+    "sector": "U.S. Equity",
+    "description": "Covers almost the entire U.S. stock market, including large, mid and small companies, in a single fund."
+  },
+  {
+    "symbol": "QQQ",
+    "apiSymbol": "QQQ",
+    "name": "Invesco QQQ Trust",
+    "type": "ETF",
+    "market": "US",
+    "sector": "U.S. Equity",
+    "description": "Tracks the Nasdaq-100, a group of 100 large non-financial companies listed on the Nasdaq. Heavily weighted toward technology, so it can grow quickly but also fall sharply."
+  },
+  {
+    "symbol": "SCHD",
+    "apiSymbol": "SCHD",
+    "name": "Schwab U.S. Dividend Equity ETF",
+    "type": "ETF",
+    "market": "US",
+    "sector": "Dividend",
+    "description": "Holds U.S. companies with a history of paying consistent dividends and strong financial health. Popular with investors looking for income and quality companies."
+  },
+  {
+    "symbol": "BND",
+    "apiSymbol": "BND",
+    "name": "Vanguard Total Bond Market ETF",
+    "type": "ETF",
+    "market": "US",
+    "sector": "Fixed Income",
+    "description": "Holds a broad mix of U.S. government and corporate bonds. Usually much less volatile than stock funds and often used to balance risk in a portfolio."
+  },
+  {
+    "symbol": "VXUS",
+    "apiSymbol": "VXUS",
+    "name": "Vanguard Total International Stock ETF",
+    "type": "ETF",
+    "market": "US",
+    "sector": "Global Equity",
+    "description": "Holds thousands of companies outside the U.S., including developed and emerging markets. Used to diversify beyond North America."
+  },
+  {
+    "symbol": "VYM",
+    "apiSymbol": "VYM",
+    "name": "Vanguard High Dividend Yield ETF",
+    "type": "ETF",
+    "market": "US",
+    "sector": "Dividend",
+    "description": "Focuses on U.S. companies that pay above-average dividends. Offers income from many large, established businesses."
+  },
+  {
+    "symbol": "IWM",
+    "apiSymbol": "IWM",
+    "name": "iShares Russell 2000 ETF",
+    "type": "ETF",
+    "market": "US",
+    "sector": "U.S. Equity",
+    "description": "Tracks 2,000 smaller U.S. companies. Small companies can grow faster than large ones but are usually riskier and more volatile."
+  },
+  {
+    "symbol": "VT",
+    "apiSymbol": "VT",
+    "name": "Vanguard Total World Stock ETF",
+    "type": "ETF",
+    "market": "US",
+    "sector": "Global Equity",
+    "description": "Holds stocks from nearly every market in the world, including the U.S., Canada, Europe and Asia, in one fund. One of the simplest ways to diversify globally."
+  },
+  {
+    "symbol": "AAPL",
+    "apiSymbol": "AAPL",
+    "name": "Apple Inc.",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Technology",
+    "description": "Designs the iPhone, Mac, iPad and related services such as the App Store. One of the largest companies in the world by market value."
+  },
+  {
+    "symbol": "MSFT",
+    "apiSymbol": "MSFT",
+    "name": "Microsoft Corporation",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Technology",
+    "description": "Makes Windows and Office and runs the Azure cloud platform. A large, established technology company that also pays a dividend."
+  },
+  {
+    "symbol": "GOOGL",
+    "apiSymbol": "GOOGL",
+    "name": "Alphabet Inc. (Class A)",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Communication Services",
+    "description": "Parent company of Google, YouTube and Google Cloud. Most of its revenue comes from online advertising."
+  },
+  {
+    "symbol": "AMZN",
+    "apiSymbol": "AMZN",
+    "name": "Amazon.com Inc.",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Consumer Discretionary",
+    "description": "Runs one of the world's largest online stores and the Amazon Web Services cloud platform. Does not pay a dividend."
+  },
+  {
+    "symbol": "NVDA",
+    "apiSymbol": "NVDA",
+    "name": "NVIDIA Corporation",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Technology",
+    "description": "Designs graphics processors and chips used in gaming, data centres and artificial intelligence. Has grown rapidly, but its share price can be very volatile."
+  },
+  {
+    "symbol": "JNJ",
+    "apiSymbol": "JNJ",
+    "name": "Johnson & Johnson",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Health Care",
+    "description": "A health care company focused on medicines and medical devices. Known as a stable, long-standing dividend payer."
+  },
+  {
+    "symbol": "KO",
+    "apiSymbol": "KO",
+    "name": "The Coca-Cola Company",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Consumer Staples",
+    "description": "Sells soft drinks and other beverages in almost every country. Often seen as a defensive stock because people keep buying its products in good and bad economies."
+  },
+  {
+    "symbol": "JPM",
+    "apiSymbol": "JPM",
+    "name": "JPMorgan Chase & Co.",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Financials",
+    "description": "The largest bank in the U.S., offering consumer banking, investment banking and asset management."
+  },
+  {
+    "symbol": "PG",
+    "apiSymbol": "PG",
+    "name": "Procter & Gamble",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Consumer Staples",
+    "description": "Makes everyday household products such as Tide, Pampers and Gillette. Known for steady demand and a long history of dividend increases."
+  },
+  {
+    "symbol": "COST",
+    "apiSymbol": "COST",
+    "name": "Costco Wholesale",
+    "type": "Stock",
+    "market": "US",
+    "sector": "Consumer Staples",
+    "description": "Runs membership-based warehouse stores. Earns much of its profit from membership fees, which gives it steady, predictable income."
+  }
+]
