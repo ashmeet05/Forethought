@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Forethought.Agents;
 
 namespace Forethought
 {
@@ -20,7 +21,7 @@ namespace Forethought
         {
             InitializeComponent();
 
-            // Loaded += MainWindow_Loaded;
+             // Loaded += MainWindow_Loaded;
 
         }
 
@@ -91,6 +92,90 @@ namespace Forethought
                 MessageBox.Show(ex.Message, "Error");
             }
         }*/
+
+        // Prometheus Agent Test - Successful
+        /* private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+         {
+             try
+             {
+                 PrometheusAgent agent = new PrometheusAgent();
+
+                 var prometheus = agent.CreateAgent();
+
+                 var response = await prometheus.RunAsync("What is diversification in investing?");
+
+                 MessageBox.Show(response.Text, "Prometheus Agent Test");
+             }
+             catch (Exception ex)
+             {
+                 MessageBox.Show(ex.Message, "Error");
+             }
+         }*/
+
+
+        // Investment Growth Tool Test - SUccessful
+        /*
+        private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                PrometheusAgent agent = new PrometheusAgent();
+
+                var prometheus = agent.CreateAgent();
+
+                var response = await prometheus.RunAsync(
+                    "Calculate the growth of a $1000 investment over 10 years with an annual return of 6%.");
+
+                MessageBox.Show(response.Text, "Investment Growth Tool Test");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
+        } */
+
+        // Multi-Step Agent Test - Successful
+        /*
+        private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                PrometheusAgent agent = new PrometheusAgent();
+
+                var prometheus = agent.CreateAgent();
+
+                var response = await prometheus.RunAsync(
+                    "Use SearchInvestments to explain what an ETF is, then use CalculateGrowth to calculate the value of a $5000 investment after 10 years at an assumed annual return of 7%.");
+
+                MessageBox.Show(response.Text, "Multi-Step Agent Test");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
+        }*/
+
+
+        // Invalid Investment Parameters Test - Successful
+        /*
+        private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                PrometheusAgent agent = new PrometheusAgent();
+
+                var prometheus = agent.CreateAgent();
+
+                var response = await prometheus.RunAsync(
+                    "Calculate the growth of a $5000 investment over 600 years at an annual return of 7%.");
+
+                MessageBox.Show(response.Text, "Invalid Parameters Test");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
+        } */
 
 
 
