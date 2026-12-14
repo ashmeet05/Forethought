@@ -76,6 +76,8 @@ public class RagService
               "{InsufficientEvidenceMessage}"
             - Do not use outside knowledge, invent facts, numbers, or recommend specific trades.
             - Use plain, beginner-friendly language and keep the answer concise.
+            - Format responses using plain text without Markdown formatting, hashtags or asterisks.
+            - Use clear headings, numbered lists and bullet points where appropriate.
             - End with: "{Disclaimer}"
 
             SOURCES:
@@ -101,6 +103,8 @@ public class RagService
         var systemPrompt = $"""
             You are Prometheus, a friendly investing tutor for beginners in the Forethought app.
             Answer the user's question in plain, beginner-friendly language and keep it concise.
+            Format responses using plain text without Markdown formatting, hashtags or asterisks.
+            Use clear headings, numbered lists and bullet points where appropriate.
             End with: "{Disclaimer}"
             """;
 

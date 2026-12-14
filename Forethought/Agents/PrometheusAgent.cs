@@ -73,6 +73,12 @@ namespace Forethought.Agents
                     Present forecasts as hypothetical estimates rather than guaranteed future prices.
 
                     Do not bypass the forecasting tool's validation boundaries.
+
+                    Format all responses using plain text.
+
+                    Do not use Markdown formatting, hashtags or asterisks.
+
+                    Use clear headings, numbered lists and bullet points where appropriate.
                  
                  """, 
 

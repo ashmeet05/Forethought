@@ -4,9 +4,158 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Forethought"
+        xmlns:vm="clr-namespace:Forethought.ViewModels"
+        xmlns:views="clr-namespace:Forethought.Views"
+        xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Forethought - AI-Powered Investment Assistant"
+        Height="800"
+        Width="1400"
+        MinHeight="600"
+        MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="#0B1426">
+
+    <Window.Resources>
+        
+        <DataTemplate DataType="{x:Type vm:DashboardVM}">
+            <views:DashboardView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:PrometheusVM}">
+            <views:PrometheusView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:SemanticSearchVM}">
+            <views:SemanticSearchView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:InvestmentEducationVM}">
+            <views:InvestmentEducationView/>
+        </DataTemplate>
+
+        <Style x:Key="NavigationButton" TargetType="Button">
+            <Setter Property="Background" Value="#111E33"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#111E33">
+            
+            <StackPanel Margin="20,30,20,20">
+
+                <TextBlock Text="FORETHOUGHT"
+                   Foreground="#D4AF37"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Ignite Knowledge.&#x0a;Invest with Confidence."
+                    Foreground="#AAB8CC"
+                    FontSize="14"
+                    TextWrapping="Wrap"
+                    TextAlignment="Center"
+                    Margin="0,8,0,25"/>
+
+                <Separator Background="#34435A"
+                   Margin="0,0,0,20"/>
+
+                <Button Style="{StaticResource NavigationButton}"
+                            Command="{Binding DashboardCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="ViewDashboard"
+                                    Foreground="#D4AF37"
+                                    Width="20" Height="20"
+                                    Margin="0,0,12,0"/>
+                        <TextBlock Text="Dashboard"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource NavigationButton}"
+                        Command="{Binding PrometheusCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Torch"
+                                    Foreground="#D4AF37"
+                                    Width="20" Height="30"
+                                    Margin="0,0,12,0"/>
+                        
+                        <TextBlock Text="Prometheus"
+                        VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource NavigationButton}"
+                        Command="{Binding SemanticSearchCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Magnify"
+                                    Foreground="#D4AF37"
+                                    Width="20" Height="20"
+                                    Margin="0,0,12,0"/>
+                        <TextBlock Text="Semantic Search"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource NavigationButton}"
+                        Command="{Binding InvestmentEducationCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="BookOpenVariant"
+                                    Foreground="#D4AF37"
+                                    Width="20" Height="20"
+                                    Margin="0,0,12,0"/>
+                        <TextBlock Text="Investment Education"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource NavigationButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="ChartBar"
+                                    Foreground="#D4AF37"
+                                    Width="20" Height="20"
+                                    Margin="0,0,12,0"/>
+                        <TextBlock Text="Investment Comparison"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource NavigationButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="TrendingUp"
+                                    Foreground="#D4AF37"
+                                    Width="20" Height="20"
+                                    Margin="0,0,12,0"/>
+                        <TextBlock Text="Trend &amp; Forecasting"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource NavigationButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <iconPacks:PackIconMaterial Kind="Fire"
+                                    Foreground="#D4AF37"
+                                    Width="20" Height="20"
+                                    Margin="0,0,12,0"/>
+                        <TextBlock Text="Watchlist"/>
+                    </StackPanel>
+                </Button>
+
+            </StackPanel>
+            
+        </Border>
+        <Grid Grid.Column="1" Background="#0B1426">
+            <ContentControl Content="{Binding CurrentView}"/>
+
+        </Grid>
 
     </Grid>
 </Window>

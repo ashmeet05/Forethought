@@ -10,6 +10,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Forethought.Agents;
 using Forethought.Core.Services;
+using Forethought.ViewModels;
 
 namespace Forethought
 {
@@ -22,7 +23,9 @@ namespace Forethought
         {
             InitializeComponent();
 
-              // Loaded += MainWindow_Loaded;
+            DataContext = new MainWindowVM();
+
+            // Loaded += MainWindow_Loaded;
 
         }
 
