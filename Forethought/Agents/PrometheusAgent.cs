@@ -9,9 +9,13 @@ namespace Forethought.Agents
         public AIAgent CreateAgent()
         {
 
-            AITool growthTool = AIFunctionFactory.Create(FinancialTools.CalculateGrowth);
+            AITool growthTool = AIFunctionFactory.Create(FinancialTools.CalculateGrowth);              // Compound investment growth
 
-            AITool searchTool = AIFunctionFactory.Create(SearchTools.SearchInvestments);
+            AITool searchTool = AIFunctionFactory.Create(SearchTools.SearchInvestments);               // Semantic search and education
+
+            AITool comparisonTool = AIFunctionFactory.Create(ComparisonTools.CompareInvestments);       // Historical Performance/risk compareison
+
+            AITool forecastTool = AIFunctionFactory.Create(ForecastTools.ForecastInvestment);           // Historical trend analysis/forecasting
 
             AIAgent prometheus = App.ChatClient.AsAIAgent(
                 name: "Prometheus",
@@ -51,11 +55,29 @@ namespace Forethought.Agents
                     If a request exceeds the permitted calculation boundaries, explain the limits and ask the user to adjust their parameters.
 
                     Do not bypass tool validation by performing rejected calculations manually.
+
+                    Use CompareInvestments to compare historical investment performance and volatility.
+
+                    Explain the differences in beginner-friendly language, including potential risks.
+
+                    Identify the historical analysis period and explain that price returns exclude dividends.
+
+                    Never assume that past performance guarantees future results.
+
+                    Use ForecastInvestment to analyze historical price trends and estimate future investment prices.
+
+                    Explain that forecasts assume historical annual growth continues into the future.
+
+                    Limit historical price forecasts to a maximum of 10 years.
+
+                    Present forecasts as hypothetical estimates rather than guaranteed future prices.
+
+                    Do not bypass the forecasting tool's validation boundaries.
                  
                  """, 
 
 
-                tools: [growthTool, searchTool]);
+                tools: [growthTool, searchTool, comparisonTool, forecastTool]);
 
             return prometheus;
         }
