@@ -89,7 +89,43 @@ namespace Forethought.Core.Services
             double variance = monthlyReturns.Average(
                 r => Math.Pow(r - averageReturn, 2));
 
+
             double volatility = Math.Sqrt(variance);
+
+            // Calculate the average compounded annual growth.
+            double historicalYears =
+                (prices[prices.Count - 1].PriceDate - prices[0].PriceDate).TotalDays / 365.25;
+
+            double annualizedReturn =
+                (Math.Pow((double)(endPrice / startPrice), 1 / historicalYears) - 1) * 100;
+
+            // Identify the best and worst monthly returns.
+            double bestMonthlyReturn = monthlyReturns.Max();
+            double worstMonthlyReturn = monthlyReturns.Min();
+
+            // Calculate the percentage of months with positive returns.
+            double positiveMonthsPercentage =
+                (double)monthlyReturns.Count(r => r > 0) / monthlyReturns.Count * 100;
+
+            // Calculate the largest historical decline from a previous peak.
+            decimal peakPrice = startPrice;
+            double maximumDrawdown = 0;
+
+            foreach (var price in prices)
+            {
+                if (price.ClosePrice > peakPrice)
+                {
+                    peakPrice = price.ClosePrice;
+                }
+
+                double drawdown =
+                    (double)((peakPrice - price.ClosePrice) / peakPrice) * 100;
+
+                if (drawdown > maximumDrawdown)
+                {
+                    maximumDrawdown = drawdown;
+                }
+            }
 
             return new InvestmentPerformance
             {
@@ -101,6 +137,13 @@ namespace Forethought.Core.Services
                 TotalReturn = Math.Round(totalReturn, 2),
                 AverageMonthlyReturn = Math.Round(averageReturn, 2),
                 Volatility = Math.Round(volatility, 2),
+
+                AnnualizedReturn = Math.Round(annualizedReturn, 2),
+                BestMonthlyReturn = Math.Round(bestMonthlyReturn, 2),
+                WorstMonthlyReturn = Math.Round(worstMonthlyReturn, 2),
+                PositiveMonthsPercentage = Math.Round(positiveMonthsPercentage, 2),
+                MaximumDrawdown = Math.Round(maximumDrawdown, 2),
+
                 HighestPrice = prices.Max(p => p.ClosePrice),
                 LowestPrice = prices.Min(p => p.ClosePrice)
             };
