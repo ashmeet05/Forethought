@@ -36,5 +36,15 @@ namespace Forethought.ViewModels
         {
             CurrentView = new InvestmentEducationVM();
         }
+
+        [RelayCommand]
+        private async Task InvestmentComparisonAsync()
+        {
+            InvestmentComparisonVM comparisonVM = new InvestmentComparisonVM();
+
+            CurrentView = comparisonVM;
+
+            await comparisonVM.LoadInvestmentsAsync();
+        }
     }
 }

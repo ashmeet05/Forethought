@@ -192,5 +192,32 @@ namespace Forethought.Core.Services
                 Trend = trend
             };
         }
+
+        // Retrieve investment names and symbols for the selection dropdown comparisons menus.
+        public async Task<List<string>> GetInvestmentSymbolsAsync()
+        {
+            List<string> investments = new List<string>();
+
+            using SqlConnection connection = new SqlConnection(connectionString);
+
+            await connection.OpenAsync();
+
+            string sql = """
+        SELECT Symbol, Name
+        FROM Investments
+        ORDER BY Name
+        """;
+
+            using SqlCommand command = new SqlCommand(sql, connection);
+
+            using SqlDataReader reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                investments.Add($"{reader.GetString(0)} - {reader.GetString(1)}");
+            }
+
+            return investments;
+        }
     }
 }

@@ -35,6 +35,10 @@
             <views:InvestmentEducationView/>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:InvestmentComparisonVM}">
+            <views:InvestmentComparisonView/>
+        </DataTemplate>
+
         <Style x:Key="NavigationButton" TargetType="Button">
             <Setter Property="Background" Value="#111E33"/>
             <Setter Property="Foreground" Value="#E2E8F0"/>
@@ -119,7 +123,8 @@
                     </StackPanel>
                 </Button>
 
-                <Button Style="{StaticResource NavigationButton}">
+                <Button Style="{StaticResource NavigationButton}"
+                        Command="{Binding InvestmentComparisonCommand}">
                     <StackPanel Orientation="Horizontal">
                         <iconPacks:PackIconMaterial Kind="ChartBar"
                                     Foreground="#D4AF37"
