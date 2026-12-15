@@ -46,5 +46,13 @@ namespace Forethought.ViewModels
 
             await comparisonVM.LoadInvestmentsAsync();
         }
+
+        [RelayCommand]
+        private async Task ForecastAsync()
+        {
+            ForecastVM forecastVM = new ForecastVM();
+            CurrentView = forecastVM;
+            await forecastVM.LoadInvestmentsAsync();
+        }
     }
 }
