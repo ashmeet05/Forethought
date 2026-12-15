@@ -521,10 +521,138 @@
                                       Stroke="#AAB8CC"
                                       StrokeThickness="1" />
 
+                                <TextBlock Canvas.Left="0"
+                                           Canvas.Top="31"
+                                           Width="52"
+                                           Text="{Binding AxisMaximum, StringFormat='${0:F2}'}"
+                                           Foreground="#AAB8CC"
+                                           FontSize="11"
+                                           TextAlignment="Right" />
+
+                                <TextBlock Canvas.Left="0"
+                                           Canvas.Top="91"
+                                           Width="52"
+                                           Text="{Binding AxisUpper, StringFormat='${0:F2}'}"
+                                           Foreground="#AAB8CC"
+                                           FontSize="11"
+                                           TextAlignment="Right" />
+
+                                <TextBlock Canvas.Left="0"
+                                           Canvas.Top="151"
+                                           Width="52"
+                                           Text="{Binding AxisLower, StringFormat='${0:F2}'}"
+                                           Foreground="#AAB8CC"
+                                           FontSize="11"
+                                           TextAlignment="Right" />
+
+                                <TextBlock Canvas.Left="0"
+                                           Canvas.Top="211"
+                                           Width="52"
+                                           Text="$0.00"
+                                           Foreground="#AAB8CC"
+                                           FontSize="11"
+                                           TextAlignment="Right" />
+
                                 <Polyline Points="{Binding ChartLine}"
                                           Stroke="#D4AF37"
                                           StrokeThickness="3"
                                           StrokeDashArray="4,3" />
+
+                                <ItemsControl ItemsSource="{Binding ForecastPoints}"
+                                              Width="720"
+                                              Height="280">
+
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Canvas />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+
+                                    <ItemsControl.ItemContainerStyle>
+                                        <Style TargetType="ContentPresenter">
+                                            <Setter Property="Canvas.Left"
+                                                    Value="{Binding X}" />
+                                            <Setter Property="Canvas.Top"
+                                                    Value="{Binding Y}" />
+                                        </Style>
+                                    </ItemsControl.ItemContainerStyle>
+
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Ellipse Width="8"
+                                                     Height="8"
+                                                     Fill="#D4AF37"
+                                                     Margin="-4,-4,0,0" />
+                                            
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+
+                                </ItemsControl>
+
+                                <ItemsControl ItemsSource="{Binding ForecastPoints}"
+                                              Width="720"
+                                              Height="280">
+
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Canvas />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+
+                                    <ItemsControl.ItemContainerStyle>
+                                        <Style TargetType="ContentPresenter">
+                                            <Setter Property="Canvas.Left"
+                                                    Value="{Binding X}" />
+                                            <Setter Property="Canvas.Top"
+                                                    Value="{Binding Y}" />
+                                        </Style>
+                                    </ItemsControl.ItemContainerStyle>
+
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding EstimatedValue, StringFormat='${0:N2}'}"
+                                                       Foreground="#E2E8F0"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Width="100"
+                                                       Margin="-50,-22,0,0"
+                                                       TextAlignment="Center" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+
+                                </ItemsControl>
+
+                                <ItemsControl ItemsSource="{Binding ForecastPoints}"
+                                              Width="720"
+                                              Height="280">
+
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Canvas />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+
+                                    <ItemsControl.ItemContainerStyle>
+                                        <Style TargetType="ContentPresenter">
+                                            <Setter Property="Canvas.Left"
+                                                    Value="{Binding X}" />
+                                            <Setter Property="Canvas.Top"
+                                                    Value="245" />
+                                        </Style>
+                                    </ItemsControl.ItemContainerStyle>
+
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Year, StringFormat='Year {0}'}"
+                                                       Foreground="#AAB8CC"
+                                                       FontSize="12"
+                                                       Width="60"
+                                                       Margin="-30,0,0,0"
+                                                       TextAlignment="Center" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+
+                                </ItemsControl>
 
                             </Canvas>
                         </Viewbox>
@@ -539,9 +667,33 @@
                     </StackPanel>
                 </Border>
 
+                <Border Background="#111E33"
+                        BorderBrush="#34435A"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="20"
+                        Margin="0,20,0,0">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Understanding Your Forecast"
+                                   Foreground="#D4AF37"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,15" />
+
+                        <TextBlock Text="{Binding Interpretation}"
+                                   Foreground="#E2E8F0"
+                                   FontSize="16"
+                                   TextWrapping="Wrap"
+                                   LineHeight="24" />
+
+                    </StackPanel>
+                </Border>
 
             </StackPanel>
         </ScrollViewer>
+        
 
         <TextBlock Grid.Row="5"
                    Text="Forecasts are mathematical estimates based on historical data. Past performance does not guarantee future results."

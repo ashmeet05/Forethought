@@ -29,7 +29,19 @@ namespace Forethought.ViewModels
         private PointCollection chartLine = new();                      // stores the coords that WPF's element will use to draw the chart.
 
         [ObservableProperty]
+        private double axisMaximum;                                     // store $ value on vertical y axis, highest value
+
+        [ObservableProperty]
+        private double axisUpper;                                       // store $ value on vertical y axis, 2/3 of max value
+
+        [ObservableProperty]
+        private double axisLower;                                       // store $ value on vertical y axis, 1/3 of max value
+
+        [ObservableProperty]
         private string status = string.Empty;
+
+        [ObservableProperty]
+        private string interpretation = string.Empty;                   // store explanation of forecast results
 
         [ObservableProperty]
         private bool isBusy;
@@ -53,6 +65,8 @@ namespace Forethought.ViewModels
             }
         }
 
+
+        //  method generates a forecast for the selected investment and updates the results, chart and interpretation
         [RelayCommand]
         private async Task ForecastAsync()
         {
@@ -60,6 +74,7 @@ namespace Forethought.ViewModels
             Result = null;
             ForecastPoints = new();
             ChartLine = new();
+            Interpretation = string.Empty;
 
             if (string.IsNullOrWhiteSpace(SelectedInvestment))
             {
@@ -87,6 +102,8 @@ namespace Forethought.ViewModels
                 Result = await service.GetForecastAsync(symbol, forecastYears);
 
                 BuildForecastPoints(Result);
+                BuildInterpretation(Result);
+
 
                 HasResults = true;
                 Status = "Forecast complete.";
@@ -138,6 +155,11 @@ namespace Forethought.ViewModels
                 valueRange = 1;
             }
 
+            // Calculates the dollar values for the Y-axis gridlines.
+            AxisMaximum = valueRange;
+            AxisUpper = valueRange * 2 / 3;
+            AxisLower = valueRange / 3;
+
             // Calculates the position of each point on the chart
             foreach (ForecastPoint point in points)
             {
@@ -160,6 +182,46 @@ namespace Forethought.ViewModels
             ForecastPoints = points;
         }
 
+        // Explains the forecast results in a way that beginners can understand.
+        private void BuildInterpretation(InvestmentForecast forecast)
+        {
+            double startingValue = (double)forecast.LastPrice;
+            double futureValue = (double)forecast.EstimatedFuturePrice;
+
+            double percentageChange =
+                ((futureValue - startingValue) / startingValue) * 100;
+
+            string direction;
+
+            if (percentageChange > 0)
+            {
+                direction = "increase";
+            }
+            else if (percentageChange < 0)
+            {
+                direction = "decrease";
+            }
+            else
+            {
+                direction = "change";
+            }
+
+            Interpretation =
+                $"Based on its historical annual growth rate of " +
+                $"{forecast.HistoricalAnnualReturn:F2}%, {forecast.Symbol} " +
+                $"demonstrates a {forecast.Trend.ToLower()} historical trend.\n\n" +
+
+                $"If this growth rate continues, its value could change from " +
+                $"${startingValue:N2} to ${futureValue:N2} over the selected " +
+                $"forecast period of {forecast.ForecastYears} year(s), " +
+                $"representing an estimated {direction} of " +
+                $"{Math.Abs(percentageChange):F2}%.\n\n" +
+
+                "This projection assumes a constant annual growth rate and " +
+                "does not account for future market conditions, economic events " +
+                "or unexpected price fluctuations.";
+        }
+
         // Clear the investment selection and forecast results.
         [RelayCommand]
         private void Clear()
@@ -174,6 +236,7 @@ namespace Forethought.ViewModels
             Result = null;
             ForecastPoints = new();
             ChartLine = new();
+            Interpretation = string.Empty;
             HasResults = false;
             Status = string.Empty;
         }
