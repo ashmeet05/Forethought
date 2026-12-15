@@ -2,7 +2,11 @@
    Forethought.DataLoader
    Loads the 40 investments from Data/investments.json into
    the Investments table, then downloads ~5 years of monthly
-   closing prices from Alpha Vantage into PriceHistory.
+   ADJUSTED closing prices (corrected for stock splits and
+   dividends) from Alpha Vantage into PriceHistory.
+
+   dotnet run -- refresh   replaces older unadjusted prices with
+   adjusted ones (resumes the next day after the daily limit).
 
    The free Alpha Vantage plan allows about 25 requests per day,
    so this program stops at the limit. Run it again the next day
@@ -124,6 +128,8 @@ await connection.OpenAsync();
 
 int requestsMade = 0;
 int loaded = 0, skipped = 0, failed = 0;
+bool refresh = args.Contains("refresh", StringComparer.OrdinalIgnoreCase);
+if (refresh) Console.WriteLine("Refresh mode: replacing prices with adjusted closing prices.");
 var cutoff = DateTime.Today.AddYears(-YearsOfHistory);
 
 foreach (var inv in investments)
@@ -131,10 +137,15 @@ foreach (var inv in investments)
     // 1. Save or update the investment details (no API call needed)
     await UpsertInvestmentAsync(connection, inv);
 
-    // 2. Skip if prices were already downloaded on an earlier run
-    if (await HasPricesAsync(connection, inv.Symbol))
+    // 2. Skip if this investment already has prices.
+    //    In refresh mode, only skip investments that already have ADJUSTED prices,
+    //    so older unadjusted prices are replaced (and the refresh can resume next day).
+    bool alreadyDone = refresh
+        ? await HasAdjustedPricesAsync(connection, inv.Symbol)
+        : await HasPricesAsync(connection, inv.Symbol);
+    if (alreadyDone)
     {
-        Console.WriteLine($"[skip] {inv.Symbol} already has prices");
+        Console.WriteLine($"[skip] {inv.Symbol} already has {(refresh ? "adjusted " : "")}prices");
         skipped++;
         continue;
     }
@@ -148,8 +159,8 @@ foreach (var inv in investments)
     if (requestsMade > 0)
         await Task.Delay(delayBetweenRequests);
 
-    // 3. Download monthly prices
-    var url = "https://www.alphavantage.co/query?function=TIME_SERIES_MONTHLY" +
+    // 3. Download monthly ADJUSTED prices (corrected for stock splits and dividends)
+    var url = "https://www.alphavantage.co/query?function=TIME_SERIES_MONTHLY_ADJUSTED" +
               $"&symbol={Uri.EscapeDataString(inv.ApiSymbol)}&apikey={apiKey}";
 
     string body;
@@ -168,7 +179,7 @@ foreach (var inv in investments)
     using var doc = JsonDocument.Parse(body);
     var root = doc.RootElement;
 
-    if (root.TryGetProperty("Monthly Time Series", out var series))
+    if (root.TryGetProperty("Monthly Adjusted Time Series", out var series))
     {
         var prices = new List<(DateTime Date, decimal Close)>();
         foreach (var month in series.EnumerateObject())
@@ -176,13 +187,22 @@ foreach (var inv in investments)
             var date = DateTime.Parse(month.Name, CultureInfo.InvariantCulture);
             if (date < cutoff) continue;
 
-            var closeText = month.Value.GetProperty("4. close").GetString();
+            var closeText = month.Value.GetProperty("5. adjusted close").GetString();
             if (decimal.TryParse(closeText, NumberStyles.Number, CultureInfo.InvariantCulture, out var close))
                 prices.Add((date, close));
         }
 
+        if (prices.Count == 0)
+        {
+            Console.WriteLine($"[fail] {inv.Symbol}: no prices in the last {YearsOfHistory} years, kept existing prices");
+            failed++;
+            continue;
+        }
+
+        // Only replaces old prices once the new ones downloaded successfully
         await SavePricesAsync(connection, inv.Symbol, prices);
-        Console.WriteLine($"[ok]   {inv.Symbol}: saved {prices.Count} monthly prices");
+        await MarkAdjustedAsync(connection, inv.Symbol);
+        Console.WriteLine($"[ok]   {inv.Symbol}: saved {prices.Count} adjusted monthly prices");
         loaded++;
     }
     else if (root.TryGetProperty("Error Message", out _))
@@ -241,11 +261,36 @@ static async Task<bool> HasPricesAsync(SqlConnection conn, string symbol)
     return count > 0;
 }
 
+static async Task<bool> HasAdjustedPricesAsync(SqlConnection conn, string symbol)
+{
+    await using var cmd = new SqlCommand(
+        "SELECT COUNT(*) FROM Investments i WHERE i.Symbol = @Symbol AND i.Source = @Source " +
+        "AND EXISTS (SELECT 1 FROM PriceHistory p WHERE p.Symbol = i.Symbol)", conn);
+    cmd.Parameters.AddWithValue("@Symbol", symbol);
+    cmd.Parameters.AddWithValue("@Source", "Alpha Vantage (adjusted)");
+    return (int)(await cmd.ExecuteScalarAsync() ?? 0) > 0;
+}
+
+static async Task MarkAdjustedAsync(SqlConnection conn, string symbol)
+{
+    await using var cmd = new SqlCommand("UPDATE Investments SET Source = @Source WHERE Symbol = @Symbol", conn);
+    cmd.Parameters.AddWithValue("@Source", "Alpha Vantage (adjusted)");
+    cmd.Parameters.AddWithValue("@Symbol", symbol);
+    await cmd.ExecuteNonQueryAsync();
+}
+
 static async Task SavePricesAsync(SqlConnection conn, string symbol, List<(DateTime Date, decimal Close)> prices)
 {
     await using var tx = (SqlTransaction)await conn.BeginTransactionAsync();
     try
     {
+        // Replace, never duplicate: remove this investment's old prices in the same transaction
+        await using (var del = new SqlCommand("DELETE FROM PriceHistory WHERE Symbol = @Symbol", conn, tx))
+        {
+            del.Parameters.AddWithValue("@Symbol", symbol);
+            await del.ExecuteNonQueryAsync();
+        }
+
         foreach (var (date, close) in prices)
         {
             await using var cmd = new SqlCommand(
