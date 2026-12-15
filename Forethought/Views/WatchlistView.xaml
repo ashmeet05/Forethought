@@ -1,0 +1,357 @@
+﻿<UserControl x:Class="Forethought.Views.WatchlistView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Forethought.Views"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800">
+
+    <Grid Background="#0B1426"
+          Margin="35">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+
+            <TextBlock Text="Watchlist"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Foreground="#D4AF37" />
+
+            <TextBlock Text="Save and monitor investments you're interested in exploring further."
+                       FontSize="18"
+                       Foreground="#AAB8CC"
+                       TextWrapping="Wrap"
+                       Margin="0,8,0,25" />
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="1">
+
+            <TextBlock Text="Select Investment"
+                       Foreground="#E2E8F0"
+                       FontSize="16"
+                       Margin="0,0,0,8" />
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ComboBox Grid.Column="0"
+                          ItemsSource="{Binding Investments}"
+                          SelectedItem="{Binding SelectedInvestment, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          FontSize="16"
+                          Padding="10"
+                          Height="42"
+                          Margin="0,0,15,0" />
+
+                <Button Grid.Column="1"
+                        Command="{Binding AddInvestmentCommand}"
+                        Background="#D4AF37"
+                        Foreground="#0B1426"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Width="190"
+                        Height="42"
+                        BorderThickness="0"
+                        Cursor="Hand">
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <iconPacks:PackIconMaterial Kind="Fire"
+                                                    Width="18"
+                                                    Height="18"
+                                                    Margin="0,0,8,0" />
+
+                        <TextBlock Text="Add to Watchlist" />
+
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </StackPanel>
+
+        <TextBlock Grid.Row="2"
+                   Text="{Binding Status}"
+                   Foreground="#AAB8CC"
+                   FontSize="15"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"
+                   Margin="0,15" />
+
+        <UniformGrid Grid.Row="3"
+                     Columns="3"
+                     Margin="0,0,0,20">
+
+            <Border Background="#111E33"
+                    BorderBrush="#34435A"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20"
+                    Margin="0,0,10,0">
+
+                <StackPanel>
+
+                    <TextBlock Text="Saved Investments"
+                               Foreground="#AAB8CC"
+                               FontSize="16" />
+
+                    <TextBlock Text="{Binding TotalInvestments}"
+                               Foreground="#D4AF37"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               Margin="0,8,0,0" />
+
+                </StackPanel>
+            </Border>
+
+            <Border Background="#111E33"
+                    BorderBrush="#34435A"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20"
+                    Margin="5,0">
+
+                <StackPanel>
+
+                    <TextBlock Text="Stocks"
+                               Foreground="#AAB8CC"
+                               FontSize="16" />
+
+                    <TextBlock Text="{Binding TotalStocks}"
+                               Foreground="#D4AF37"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               Margin="0,8,0,0" />
+
+                </StackPanel>
+            </Border>
+
+            <Border Background="#111E33"
+                    BorderBrush="#34435A"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="20"
+                    Margin="10,0,0,0">
+
+                <StackPanel>
+
+                    <TextBlock Text="ETFs"
+                               Foreground="#AAB8CC"
+                               FontSize="16" />
+
+                    <TextBlock Text="{Binding TotalETFs}"
+                               Foreground="#D4AF37"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               Margin="0,8,0,0" />
+
+                </StackPanel>
+            </Border>
+
+        </UniformGrid>
+
+
+        <Border Grid.Row="4"
+                Background="#111E33"
+                BorderBrush="#34435A"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="20">
+
+            <DockPanel>
+
+                <TextBlock DockPanel.Dock="Top"
+                           Text="My Watchlist"
+                           Foreground="#D4AF37"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Margin="0,0,0,20" />
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                    <ItemsControl ItemsSource="{Binding SavedInvestments}">
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+
+                                <StackPanel>
+
+                                    <Grid>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <iconPacks:PackIconMaterial Grid.Column="0"
+                                                                    Kind="Fire"
+                                                                    Foreground="#D4AF37"
+                                                                    Width="26"
+                                                                    Height="26"
+                                                                    VerticalAlignment="Center"
+                                                                    Margin="0,0,15,0" />
+
+                                        <StackPanel Grid.Column="1">
+
+                                            <TextBlock Text="{Binding Symbol}"
+                                                       Foreground="#D4AF37"
+                                                       FontSize="20"
+                                                       FontWeight="Bold" />
+
+                                            <TextBlock Text="{Binding Name}"
+                                                       Foreground="#E2E8F0"
+                                                       FontSize="16"
+                                                       Margin="0,4,0,0" />
+
+                                            <StackPanel Orientation="Horizontal"
+                                                        Margin="0,4,0,0">
+
+                                                <TextBlock Text="{Binding InvestmentType}"
+                                                           Foreground="#AAB8CC"
+                                                           FontSize="14" />
+
+                                                <TextBlock Text=" · "
+                                                           Foreground="#AAB8CC"
+                                                           FontSize="14" />
+
+                                                <TextBlock Text="{Binding Market}"
+                                                           Foreground="#AAB8CC"
+                                                           FontSize="14" />
+
+                                            </StackPanel>
+
+                                        </StackPanel>
+
+                                        <Button Grid.Column="2"
+                                                Command="{Binding DataContext.RemoveInvestmentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding Symbol}"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Foreground="#AAB8CC"
+                                                Width="36"
+                                                Height="36"
+                                                Cursor="Hand"
+                                                ToolTip="Remove from Watchlist">
+
+                                            <iconPacks:PackIconMaterial Kind="DeleteOutline"
+                                                                        Width="20"
+                                                                        Height="20" />
+
+                                        </Button>
+
+                                    </Grid>
+
+                                    <UniformGrid Columns="3"
+                                                 Margin="0,20,0,10">
+
+                                        <StackPanel>
+
+                                            <TextBlock Text="Last Recorded Price"
+                                                       Foreground="#AAB8CC"
+                                                       FontSize="14" />
+
+                                            <TextBlock Text="{Binding LastPrice, StringFormat='${0:N2}', TargetNullValue='Unavailable'}"
+                                                       Foreground="#E2E8F0"
+                                                       FontSize="20"
+                                                       FontWeight="SemiBold"
+                                                       Margin="0,6,0,0" />
+
+                                        </StackPanel>
+
+                                        <StackPanel>
+
+                                            <TextBlock Text="Annual Growth"
+                                                       Foreground="#AAB8CC"
+                                                       FontSize="14" />
+
+                                            <TextBlock Text="{Binding AnnualGrowth, StringFormat='{}{0:F2}%', TargetNullValue='Unavailable'}"
+                                                       Foreground="#E2E8F0"
+                                                       FontSize="20"
+                                                       FontWeight="SemiBold"
+                                                       Margin="0,6,0,0" />
+
+                                        </StackPanel>
+
+                                        <StackPanel>
+
+                                            <TextBlock Text="Historical Trend"
+                                                       Foreground="#AAB8CC"
+                                                       FontSize="14" />
+
+                                            <TextBlock Text="{Binding Trend}"
+                                                       FontSize="20"
+                                                       FontWeight="SemiBold"
+                                                       Margin="0,6,0,0">
+
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+
+                                                        <Setter Property="Foreground"
+                                                                Value="#AAB8CC" />
+
+                                                        <Style.Triggers>
+
+                                                            <DataTrigger Binding="{Binding Trend}"
+                                                                         Value="Upward">
+                                                                <Setter Property="Foreground"
+                                                                        Value="#4ADE80" />
+                                                            </DataTrigger>
+
+                                                            <DataTrigger Binding="{Binding Trend}"
+                                                                         Value="Downward">
+                                                                <Setter Property="Foreground"
+                                                                        Value="#F87171" />
+                                                            </DataTrigger>
+
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+
+                                            </TextBlock>
+
+                                        </StackPanel>
+
+                                    </UniformGrid>
+
+                                    <Separator Background="#34435A"
+                                               Margin="0,15" />
+
+                                </StackPanel>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                </ScrollViewer>
+
+            </DockPanel>
+
+        </Border>
+
+
+
+        <TextBlock Grid.Row="5"
+                   Text="Your Watchlist is for educational research and does not represent actual investment holdings. Prices reflect the latest available records in our historical dataset."
+                   Foreground="#AAB8CC"
+                   FontSize="12"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap"
+                   Margin="0,15,0,0" />
+
+    </Grid>
+</UserControl>

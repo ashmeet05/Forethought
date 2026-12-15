@@ -43,6 +43,10 @@
             <views:ForecastView />
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:WatchlistVM}">
+            <views:WatchlistView />
+        </DataTemplate>
+
         <Style x:Key="NavigationButton" TargetType="Button">
             <Setter Property="Background" Value="#111E33"/>
             <Setter Property="Foreground" Value="#E2E8F0"/>
@@ -149,7 +153,8 @@
                     </StackPanel>
                 </Button>
 
-                <Button Style="{StaticResource NavigationButton}">
+                <Button Style="{StaticResource NavigationButton}"
+                        Command="{Binding WatchlistCommand}">
                     <StackPanel Orientation="Horizontal">
                         <iconPacks:PackIconMaterial Kind="Fire"
                                     Foreground="#D4AF37"

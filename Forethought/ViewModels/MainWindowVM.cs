@@ -54,5 +54,17 @@ namespace Forethought.ViewModels
             CurrentView = forecastVM;
             await forecastVM.LoadInvestmentsAsync();
         }
+
+        [RelayCommand]
+        private async Task WatchlistAsync()
+        {
+            WatchlistVM watchlistVM = new WatchlistVM();
+            CurrentView = watchlistVM;
+
+            await watchlistVM.LoadInvestmentsAsync();
+            await watchlistVM.LoadWatchlistAsync();
+        }
+
+
     }
 }
