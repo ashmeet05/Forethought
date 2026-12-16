@@ -199,7 +199,7 @@
 
                             <StackPanel>
 
-                                <TextBlock Text="Estimated Future Price"
+                                <TextBlock Text="Estimated Future Value"
                                            Foreground="#AAB8CC"
                                            FontSize="16" />
 
@@ -442,7 +442,7 @@
                         </Grid>
 
 
-                        <TextBlock Text="Source: Alpha Vantage"
+                        <TextBlock Text="Source: Alpha Vantage (Adjusted Closing Prices)"
                                    Foreground="#AAB8CC"
                                    FontSize="12"
                                    Margin="0,15,0,0" />
@@ -696,7 +696,7 @@
         
 
         <TextBlock Grid.Row="5"
-                   Text="Forecasts are mathematical estimates based on historical data. Past performance does not guarantee future results."
+                   Text="Forecasts use historical prices adjusted for stock splits and dividends. Projected values are hypothetical and do not predict actual future share prices."
                    Foreground="#AAB8CC"
                    FontSize="12"
                    TextAlignment="Center"

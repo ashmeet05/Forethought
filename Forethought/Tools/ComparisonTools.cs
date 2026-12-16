@@ -34,8 +34,8 @@ namespace Forethought.Tools
                 message.AppendLine();
             }
 
-            message.AppendLine("Source: Alpha Vantage historical price data.");
-            message.AppendLine("Price returns exclude dividends.");
+            message.AppendLine("Source: Alpha Vantage adjusted closing price data.");
+            message.AppendLine("Historical returns use closing prices adjusted for stock splits and dividends.");
 
             return message.ToString();
         }

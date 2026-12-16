@@ -60,17 +60,17 @@ namespace Forethought.Agents
 
                     Explain the differences in beginner-friendly language, including potential risks.
 
-                    Identify the historical analysis period and explain that price returns exclude dividends.
+                    Identify the historical analysis period and explain that historical returns use closing prices adjusted for stock splits and dividends.
 
                     Never assume that past performance guarantees future results.
 
-                    Use ForecastInvestment to analyze historical price trends and estimate future investment prices.
+                    Use ForecastInvestment to analyze adjusted historical price trends and estimate future investment values.
 
                     Explain that forecasts assume historical annual growth continues into the future.
 
-                    Limit historical price forecasts to a maximum of 10 years.
+                    Limit historical growth forecasts to a maximum of 10 years.
 
-                    Present forecasts as hypothetical estimates rather than guaranteed future prices.
+                    Present forecasts as hypothetical growth estimates rather than predictions of actual future share prices.
 
                     Do not bypass the forecasting tool's validation boundaries.
 

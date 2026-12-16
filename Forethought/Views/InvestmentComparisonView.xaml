@@ -448,7 +448,7 @@
         </ScrollViewer>
 
         <TextBlock Grid.Row="5"
-                   Text="Price returns exclude dividends. Past performance does not guarantee future results."
+                   Text="Historical returns use closing prices adjusted for stock splits and dividends. Past performance does not guarantee future results."
                    Foreground="#AAB8CC"
                    FontSize="12"
                    TextAlignment="Center"
